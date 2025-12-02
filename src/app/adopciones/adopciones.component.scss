@@ -1,0 +1,107 @@
+@use '../app' as *; // brings all variables into the current scope
+@use 'sass:color';
+
+.hero-section {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+    img {
+        transition: transform 0.5s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.02);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card                                                               */
+/* ------------------------------------------------------------------ */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: white;
+    overflow: hidden;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        /* linear-gradient with darkened accent */
+        background: linear-gradient(135deg, $accent-color,
+                color.adjust($accent-color, $lightness: -10%));
+        color: white;
+        font-weight: 700;
+        padding: 1rem 1.5rem;
+    }
+
+    .card-title {
+        color: $primary-color;
+        font-weight: 700;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Table                                                              */
+/* ------------------------------------------------------------------ */
+.table {
+    thead {
+        th {
+            background-color: rgba($accent-color, 0.05);
+            color: $dark-color;
+            font-weight: 700;
+            border-bottom: 2px solid $accent-color;
+        }
+    }
+
+    tbody tr {
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: rgba($accent-color, 0.02);
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Badges / Form controls                                             */
+/* ------------------------------------------------------------------ */
+.badge {
+    padding: 0.5em 1em;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    &.bg-success {
+        background-color: $secondary-color !important;
+    }
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background-color: #f9f9f9;
+
+    &:focus {
+        background-color: white;
+        border-color: $accent-color;
+        box-shadow: 0 0 0 3px rgba($accent-color, 0.15);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Primary button                                                     */
+/* ------------------------------------------------------------------ */
+.btn-primary {
+    background: linear-gradient(to right, $accent-color,
+            color.adjust($accent-color, $lightness: 5%));
+    border: none;
+    border-radius: 25px;
+}

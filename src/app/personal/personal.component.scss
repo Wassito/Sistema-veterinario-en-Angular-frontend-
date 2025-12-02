@@ -1,0 +1,84 @@
+@use '../app' as *;
+@use 'sass:color';
+
+.hero-section {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+    img {
+        transition: transform 0.5s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.02);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card                                                               */
+/* ------------------------------------------------------------------ */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    .card-header {
+        /* dark-slate gradient - lighten 15% instead of old lighten() */
+        background: linear-gradient(135deg, $dark-color,
+                color.adjust($dark-color, $lightness: 15%));
+        color: white;
+        font-weight: 600;
+        padding: 1rem 1.5rem;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Table                                                              */
+/* ------------------------------------------------------------------ */
+.table {
+    thead {
+        th {
+            background-color: #f8f9fa;
+            color: $dark-color;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+    }
+
+    tbody tr td {
+        vertical-align: middle;
+        color: $text-color;
+
+        i {
+            color: $secondary-color;
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Form controls                                                      */
+/* ------------------------------------------------------------------ */
+.form-control {
+    border-radius: 8px;
+
+    &:focus {
+        border-color: $dark-color;
+        box-shadow: 0 0 0 3px rgba($dark-color, 0.1);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Primary button                                                     */
+/* ------------------------------------------------------------------ */
+.btn-primary {
+    background: $dark-color;
+    border: none;
+
+    &:hover {
+        /* lighten 10% */
+        background: color.adjust($dark-color, $lightness: 10%);
+    }
+}

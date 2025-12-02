@@ -1,0 +1,95 @@
+<div class="container">
+    <div class="hero-section mb-4 rounded overflow-hidden shadow-sm">
+        <img src="/assets/images/medicamentos-hero.png" class="w-100 object-fit-cover" style="height: 250px;"
+            alt="Farmacia Veterinaria">
+    </div>
+    <h2 class="mb-4 text-primary fw-bold"
+        style="border-bottom: 3px solid #20B2AA; display: inline-block; padding-bottom: 5px;"><i
+            class="bi bi-capsule me-2"></i>Farmacia Veterinaria</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4 h-100">
+                <div class="card-header">
+                    <i class="bi" [ngClass]="nuevoMedicamento.id ? 'bi-pencil-square' : 'bi-plus-circle'"></i>
+                    {{ nuevoMedicamento.id ? 'Editar Medicamento' : 'Registrar Medicamento' }}
+                </div>
+                <div class="card-body">
+                    <form (ngSubmit)="registrarMedicamento()">
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="nombre" [(ngModel)]="nuevoMedicamento.nombre"
+                                name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcion" [(ngModel)]="nuevoMedicamento.descripcion"
+                                name="descripcion" rows="2"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label for="precio" class="form-label">Precio *</label>
+                                <input type="number" step="0.01" class="form-control" id="precio"
+                                    [(ngModel)]="nuevoMedicamento.precio" name="precio" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label for="stock" class="form-label">Stock</label>
+                                <input type="number" class="form-control" id="stock"
+                                    [(ngModel)]="nuevoMedicamento.stock" name="stock">
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn w-100"
+                                [ngClass]="nuevoMedicamento.id ? 'btn-warning' : 'btn-primary'">
+                                {{ nuevoMedicamento.id ? 'Actualizar' : 'Guardar' }}
+                            </button>
+                            <button type="button" class="btn btn-secondary w-100" *ngIf="nuevoMedicamento.id"
+                                (click)="limpiarFormulario()">
+                                Cancelar
+                            </button>
+                        </div>
+                        <div *ngIf="mensaje" class="mt-2 alert alert-info">{{ mensaje }}</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    Inventario de Medicamentos
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let medicamento of medicamentos">
+                                <td>{{ medicamento.nombre }}</td>
+                                <td>{{ medicamento.descripcion }}</td>
+                                <td>${{ medicamento.precio }}</td>
+                                <td>{{ medicamento.stock }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning me-1"
+                                        (click)="editarMedicamento(medicamento)">Editar</button>
+                                    <button class="btn btn-sm btn-danger"
+                                        (click)="eliminarMedicamento(medicamento.id)">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="!(medicamentos?.length)">
+                                <td colspan="5" class="text-center">No hay medicamentos registrados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

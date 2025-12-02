@@ -1,0 +1,103 @@
+@use '../app' as *;
+@use 'sass:color';
+
+.hero-section {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+    img {
+        transition: transform 0.5s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.02);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card                                                               */
+/* ------------------------------------------------------------------ */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, $primary-color,
+                color.adjust($primary-color, $lightness: -10%));
+        color: white;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border-radius: 12px 12px 0 0;
+        padding: 1rem 1.5rem;
+
+        /* Example of a contextual override - keep the same colour */
+        &.bg-danger {
+            background: linear-gradient(135deg, #dc3545,
+                    color.adjust(#dc3545, $lightness: -10%));
+        }
+
+        &.bg-secondary {
+            background: linear-gradient(135deg, $secondary-color,
+                    color.adjust($secondary-color, $lightness: -10%));
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Table                                                              */
+/* ------------------------------------------------------------------ */
+.table {
+    thead {
+        th {
+            background-color: rgba($primary-color, 0.05);
+            color: $dark-color;
+            font-weight: 700;
+            border-bottom: 2px solid $secondary-color;
+        }
+    }
+
+    tbody tr {
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: rgba($primary-color, 0.02);
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Form controls                                                      */
+/* ------------------------------------------------------------------ */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    padding: 0.6rem 1rem;
+
+    &:focus {
+        border-color: $secondary-color;
+        box-shadow: 0 0 0 3px rgba($secondary-color, 0.15);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Primary button                                                     */
+/* ------------------------------------------------------------------ */
+.btn-primary {
+    background: linear-gradient(to right, $primary-color,
+            color.adjust($primary-color, $lightness: 5%));
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 25px;
+}

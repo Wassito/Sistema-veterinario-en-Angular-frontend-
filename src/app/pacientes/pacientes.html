@@ -1,0 +1,111 @@
+<div class="container">
+    <h2 class="mb-4 text-primary fw-bold"
+        style="border-bottom: 3px solid #20B2AA; display: inline-block; padding-bottom: 5px;">
+        <i class="bi bi-postcard-heart me-2"></i>Gestión de Pacientes (Mascotas)
+    </h2>
+
+    <!-- Formulario de Registro -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="bi" [ngClass]="nuevaMascota.id ? 'bi-pencil-square' : 'bi-plus-circle-dotted'"></i>
+            {{ nuevaMascota.id ? 'Editar Mascota' : 'Registrar Nueva Mascota' }}
+        </div>
+        <div class="card-body">
+            <form (ngSubmit)="registrarMascota()">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="nombre" class="form-label">Nombre *</label>
+                        <input type="text" class="form-control" id="nombre" [(ngModel)]="nuevaMascota.nombre"
+                            name="nombre" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="especie" class="form-label">Especie *</label>
+                        <select class="form-select" id="especie" [(ngModel)]="nuevaMascota.especie" name="especie"
+                            required>
+                            <option value="">Seleccione...</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Ave">Ave</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="raza" class="form-label">Raza</label>
+                        <input type="text" class="form-control" id="raza" [(ngModel)]="nuevaMascota.raza" name="raza">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="edad" class="form-label">Edad (años)</label>
+                        <input type="number" class="form-control" id="edad" [(ngModel)]="nuevaMascota.edad" name="edad">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="peso" class="form-label">Peso (kg)</label>
+                        <input type="number" step="0.1" class="form-control" id="peso" [(ngModel)]="nuevaMascota.peso"
+                            name="peso">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="cliente" class="form-label">Dueño *</label>
+                    <select id="cliente" class="form-select" [(ngModel)]="nuevaMascota.id_cliente" name="cliente"
+                        required>
+                        <option value="">Seleccione dueño...</option>
+                        <option *ngFor="let cliente of clientes" [value]="cliente.id">
+                            {{ cliente.nombre }} {{ cliente.apellido }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn" [ngClass]="nuevaMascota.id ? 'btn-warning' : 'btn-primary'">
+                        {{ nuevaMascota.id ? 'Actualizar Mascota' : 'Registrar' }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" *ngIf="nuevaMascota.id"
+                        (click)="limpiarFormulario()">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Card Listado de Pacientes -->
+    <div class="card">
+        <div class="card-header bg-secondary text-white">
+            Listado de Pacientes
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Especie</th>
+                        <th>Raza</th>
+                        <th>Edad</th>
+                        <th>Peso</th>
+                        <th>Dueño</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let mascota of mascotas">
+                        <td>{{ mascota.nombre }}</td>
+                        <td>{{ mascota.especie }}</td>
+                        <td>{{ mascota.raza }}</td>
+                        <td>{{ mascota.edad }}</td>
+                        <td>{{ mascota.peso }}</td>
+                        <td>{{ mascota.nombre_dueno || (mascota.cliente?.nombre + ' ' + mascota.cliente?.apellido) }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-warning me-1" (click)="editarMascota(mascota)">Editar</button>
+                            <button class="btn btn-sm btn-danger"
+                                (click)="eliminarMascota(mascota.id)">Eliminar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,179 @@
+/* Global Styles & Design System - Harmonious Medical Theme */
+@use 'sass:color';
+
+/* ------------------------------------------------------------------ */
+/*  Typography                                                          */
+/* ------------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap');
+
+/* ------------------------------------------------------------------ */
+/*  Color Palette - Nature / Medical Inspired                           */
+/* ------------------------------------------------------------------ */
+$primary-color: #2E8B57; // Sea Green - Trust, Health
+$secondary-color: #20B2AA; // Light Sea Green - Calm
+$dark-color: #2F4F4F; // Dark Slate Gray - Professional
+$light-color: #F0FFF0; // Honeydew - Fresh
+$accent-color: #FF7F50; // Coral - Warmth / Action
+$text-color: #333333;
+
+/* ------------------------------------------------------------------ */
+/*  Base rules                                                          */
+/* ------------------------------------------------------------------ */
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: $text-color;
+    background-color: white;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Navbar customization                                                */
+/* ------------------------------------------------------------------ */
+.navbar {
+    background: linear-gradient(to right, $primary-color, $secondary-color) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    padding: 0.8rem 0;
+
+    .navbar-brand {
+        font-weight: 700;
+        font-size: 1.6rem;
+        color: white !important;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+
+        i {
+            color: $light-color;
+        }
+    }
+
+    .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-weight: 600;
+        margin: 0 8px;
+        transition: transform 0.2s ease;
+
+        &:hover,
+        &.active {
+            color: white !important;
+            transform: translateY(-2px);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Buttons                                                             */
+/* ------------------------------------------------------------------ */
+.btn-primary {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    border-radius: 25px;
+    padding: 8px 25px;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(46, 139, 87, 0.3);
+
+    &:hover {
+        /* darken -> adjust lightness -8% */
+        background-color: color.adjust($primary-color, $lightness: -8%);
+        border-color: color.adjust($primary-color, $lightness: -8%);
+        transform: translateY(-1px);
+    }
+}
+
+.btn-warning {
+    background-color: $accent-color;
+    border-color: $accent-color;
+    color: white;
+    border-radius: 25px;
+    font-weight: 600;
+
+    &:hover {
+        /* darken -> adjust lightness -10% */
+        background-color: color.adjust($accent-color, $lightness: -10%);
+        border-color: color.adjust($accent-color, $lightness: -10%);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Cards                                                               */
+/* ------------------------------------------------------------------ */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        background-color: $secondary-color;
+        color: white;
+        font-weight: 700;
+        border-bottom: none;
+        padding: 15px 20px;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Parallax section                                                    */
+/* ------------------------------------------------------------------ */
+.parallax-section {
+    background-image: url('/assets/images/parallax-bg.png');
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $dark-color;
+    text-align: center;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(240, 255, 240, 0.85); // greenish tint overlay
+    }
+
+    .content {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Carousel customization                                              */
+/* ------------------------------------------------------------------ */
+.carousel-item img {
+    height: 600px;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    background: rgba(46, 139, 87, 0.85);
+    padding: 25px 40px;
+    border-radius: 30px;
+    bottom: 80px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+    h5 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utility classes                                                     */
+/* ------------------------------------------------------------------ */
+.text-primary {
+    color: $primary-color !important;
+}

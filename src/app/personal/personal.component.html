@@ -1,0 +1,100 @@
+<div class="container">
+    <div class="hero-section mb-4 rounded overflow-hidden shadow-sm">
+        <img src="/assets/images/personal-hero.png" class="w-100 object-fit-cover" style="height: 250px;"
+            alt="Equipo Médico">
+    </div>
+    <h2 class="mb-4 text-primary fw-bold"
+        style="border-bottom: 3px solid #2F4F4F; display: inline-block; padding-bottom: 5px;"><i
+            class="bi bi-people-fill me-2"></i>Equipo Médico y Personal</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="bi" [ngClass]="nuevoPersonal.id ? 'bi-pencil-square' : 'bi-person-badge'"></i>
+                    {{ nuevoPersonal.id ? 'Editar Personal' : 'Registrar Personal' }}
+                </div>
+                <div class="card-body">
+                    <form (ngSubmit)="registrarPersonal()">
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre Completo *</label>
+                            <input type="text" class="form-control" id="nombre" [(ngModel)]="nuevoPersonal.nombre"
+                                name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cargo" class="form-label">Cargo *</label>
+                            <input type="text" class="form-control" id="cargo" [(ngModel)]="nuevoPersonal.cargo"
+                                name="cargo" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="especialidad" class="form-label">Especialidad</label>
+                            <input type="text" class="form-control" id="especialidad"
+                                [(ngModel)]="nuevoPersonal.especialidad" name="especialidad">
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label">Teléfono</label>
+                            <input type="text" class="form-control" id="telefono" [(ngModel)]="nuevoPersonal.telefono"
+                                name="telefono">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" [(ngModel)]="nuevoPersonal.email"
+                                name="email">
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn w-100"
+                                [ngClass]="nuevoPersonal.id ? 'btn-warning' : 'btn-primary'">
+                                {{ nuevoPersonal.id ? 'Actualizar' : 'Registrar' }}
+                            </button>
+                            <button type="button" class="btn btn-secondary w-100" *ngIf="nuevoPersonal.id"
+                                (click)="limpiarFormulario()">
+                                Cancelar
+                            </button>
+                        </div>
+                        <div *ngIf="mensaje" class="mt-2 alert alert-info">{{ mensaje }}</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    Directorio de Personal
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Cargo</th>
+                                <th>Especialidad</th>
+                                <th>Teléfono</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let p of personal">
+                                <td>{{ p.nombre }}</td>
+                                <td>{{ p.cargo }}</td>
+                                <td>{{ p.especialidad }}</td>
+                                <td>{{ p.telefono }}</td>
+                                <td>{{ p.email }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning me-1"
+                                        (click)="editarPersonal(p)">Editar</button>
+                                    <button class="btn btn-sm btn-danger"
+                                        (click)="eliminarPersonal(p.id)">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="!(personal?.length)">
+                                <td colspan="6" class="text-center">No hay personal registrado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

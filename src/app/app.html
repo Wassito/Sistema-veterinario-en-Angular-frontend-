@@ -1,0 +1,58 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="">
+      <i class="bi bi-hospital-fill me-2"></i>VetCare
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarVet"
+      aria-controls="navbarVet" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarVet">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        </li>
+
+        <!-- Gestión Clínica -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownClinica" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            Clínica
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdownClinica">
+            <li><a class="dropdown-item" routerLink="citas">Citas</a></li>
+            <li><a class="dropdown-item" routerLink="pacientes">Pacientes</a></li>
+            <li><a class="dropdown-item" routerLink="clientes">Clientes</a></li>
+          </ul>
+        </li>
+
+        <!-- Gestión Administrativa -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAdmin" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Administración
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdownAdmin">
+            <li><a class="dropdown-item" routerLink="medicamentos">Medicamentos</a></li>
+            <li><a class="dropdown-item" routerLink="adopciones">Adopciones</a></li>
+            <li><a class="dropdown-item" routerLink="personal">Personal</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+  <router-outlet></router-outlet>
+</div>
+
+<footer class="text-center py-4 bg-dark text-white mt-5">
+  <div class="container">
+    <p class="mb-0">&copy; 2025 VetCare System. Todos los derechos reservados.</p>
+    <small class="text-muted">Diseñado para profesionales.</small>
+  </div>
+</footer>

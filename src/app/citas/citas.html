@@ -1,0 +1,87 @@
+<div class="container">
+  <h2 class="mb-4 text-primary fw-bold"
+    style="border-bottom: 3px solid #FF7F50; display: inline-block; padding-bottom: 5px;">
+    <i class="bi bi-calendar-check me-2"></i>Gestión de Citas
+  </h2>
+
+  <!-- Formulario de Registro -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <i class="bi" [ngClass]="nuevaCita.id ? 'bi-pencil-square' : 'bi-calendar-plus'"></i>
+      {{ nuevaCita.id ? 'Editar Cita' : 'Agendar Nueva Cita' }}
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="registrarCita()">
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="fecha" class="form-label">Fecha *</label>
+            <input type="date" id="fecha" name="fecha" class="form-control" [(ngModel)]="nuevaCita.fecha" required>
+          </div>
+          <div class="col-md-4">
+            <label for="hora" class="form-label">Hora *</label>
+            <input type="time" id="hora" name="hora" class="form-control" [(ngModel)]="nuevaCita.hora" required>
+          </div>
+          <div class="col-md-4">
+            <label for="mascota" class="form-label">Paciente *</label>
+            <select id="mascota" name="mascota" class="form-select" [(ngModel)]="nuevaCita.id_mascota" required>
+              <option value="">Seleccione...</option>
+              <option *ngFor="let mascota of mascotas" [value]="mascota.id">
+                {{ mascota.nombre }} ({{ mascota.nombre_dueno }})
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="motivo" class="form-label">Motivo de la Consulta</label>
+          <textarea class="form-control" id="motivo" name="motivo" [(ngModel)]="nuevaCita.motivo" rows="2"></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn" [ngClass]="nuevaCita.id ? 'btn-warning' : 'btn-primary'">
+            {{ nuevaCita.id ? 'Actualizar Cita' : 'Agendar Cita' }}
+          </button>
+          <button type="button" class="btn btn-secondary" *ngIf="nuevaCita.id" (click)="limpiarFormulario()">
+            Cancelar
+          </button>
+        </div>
+        <div *ngIf="mensaje" class="mt-2 alert alert-info">{{ mensaje }}</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Listado de Citas -->
+  <div class="card">
+    <div class="card-header bg-secondary text-white">
+      Historial de Citas
+    </div>
+    <div class="card-body">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Motivo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cita of citas">
+            <td>{{ cita.fecha | date:'yyyy-MM-dd' }}</td>
+            <td>{{ cita.hora }}</td>
+            <td>{{ cita.mascota?.nombre || cita.nombre_mascota || cita.id_mascota }}</td>
+            <td>{{ cita.motivo }}</td>
+            <td>
+              <button class="btn btn-sm btn-warning me-1" (click)="editarCita(cita)">Editar</button>
+              <button class="btn btn-sm btn-danger" (click)="eliminarCita(cita.id)">Eliminar</button>
+            </td>
+          </tr>
+          <tr *ngIf="!(citas?.length)">
+            <td colspan="5" class="text-center">No hay citas registradas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
